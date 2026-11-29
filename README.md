@@ -48,3 +48,10 @@ first and last segments well defined, but it also means the tangent at the
 endpoints is half of what it would be for a natural spline. If you need a
 specific endpoint tangent, add an extra control point beyond the end of your
 real data.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
